@@ -107,3 +107,28 @@
 .faq-item .body { margin: 0; padding: 0 0 var(--space-4); max-width: 680px; }
 @media (min-width: 1024px) { .faq-item summary { font-size: 26px; } }
 #book .body a { color: var(--gold); }
+
+/* Pre-booking questions */
+.qualify { margin-top: var(--space-5); max-width: 640px; border: 1px solid var(--gold); padding: var(--space-5) var(--space-4); background: rgba(0, 0, 0, 0.25); }
+.acuity[hidden], .qualify[hidden] { display: none; }
+.acuity { margin-top: var(--space-5); }
+.q-count { margin: 0 0 var(--space-2); font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cream); }
+.q-bar { height: 2px; background: rgba(235, 221, 178, 0.2); margin-bottom: var(--space-4); }
+.q-bar span { display: block; height: 100%; background: var(--gold); transition: width 400ms var(--ease); }
+.q-step { border: 0; margin: 0; padding: 0; min-width: 0; }
+.q-title { padding: 0; margin-bottom: var(--space-4); font-family: var(--font-display); font-size: 26px; line-height: 1.25; color: var(--cream); outline: none; }
+.q-options { display: grid; gap: var(--space-2); }
+.q-opt { font-family: var(--font-sans); font-size: 16px; line-height: 1.4; text-align: left; color: var(--white); background: transparent; border: 1px solid rgba(235, 221, 178, 0.35); padding: var(--space-3); min-height: 52px; cursor: pointer; transition: border-color 200ms, background 200ms; }
+.q-opt:hover, .q-opt.is-on { border-color: var(--gold); background: rgba(191, 167, 93, 0.12); }
+.q-opt:focus-visible, .q-back:focus-visible, .q-check input:focus-visible { outline: 1px solid var(--cream); outline-offset: 3px; }
+.q-note { margin: var(--space-4) 0 0; padding: var(--space-3); border-left: 2px solid var(--gold); font-size: 15px; line-height: 1.5; color: var(--cream); }
+.q-step .q-note { margin: 0 0 var(--space-4); }
+.q-note a { color: var(--gold); }
+.q-check { display: flex; gap: var(--space-3); align-items: flex-start; font-size: 15px; line-height: 1.55; color: var(--white); cursor: pointer; margin-bottom: var(--space-5); }
+.q-check input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--gold); }
+.q-go[disabled] { opacity: 0.4; cursor: not-allowed; }
+.q-go[disabled]:hover { background: transparent; color: var(--gold); }
+.q-back { margin-top: var(--space-4); background: none; border: 0; padding: var(--space-2) 0; font-family: var(--font-sans); font-size: 13px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cream); cursor: pointer; }
+.q-back::before { content: "\2190\00a0"; }
+@media (min-width: 768px) { .qualify { padding: var(--space-6) var(--space-5); } .q-options { grid-template-columns: 1fr 1fr; } .q-title { font-size: 30px; } }
+.book-b .qualify { margin-left: auto; margin-right: auto; }
