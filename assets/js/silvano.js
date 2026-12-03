@@ -40,10 +40,5 @@
     if (book) new IntersectionObserver(function (e) { bookIn = e[0].isIntersecting; update(); }, { threshold: 0.05 }).observe(book);
   }
 
-  // Booking clicks: Meta "Lead" when the pixel is installed.
-  document.querySelectorAll('[data-book]').forEach(function (a) {
-    a.addEventListener('click', function () {
-      if (typeof window.fbq === 'function') window.fbq('track', 'Lead', { content_name: document.body.dataset.story || 'consult' });
-    });
-  });
+  // Booking clicks are tracked in sv-track.js.
 })();
