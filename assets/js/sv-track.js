@@ -3,7 +3,7 @@
 (function () {
   var PIXEL = '2497570824508447';
   var GTAG = 'GT-5DGCFMXD';
-  var N8N = 'https://n8n.truewisemedia.com/webhook/sv-capi';
+  var N8N = 'https://n8n.truewisemedia.com/webhook/sv-lead';
   var ACUITY = /^https:\/\/([a-z0-9-]+\.)*acuity(scheduling|innovation)\.com$/i;
   var story = (location.pathname.split('/')[1] || 'consult').toLowerCase();
 
@@ -14,6 +14,7 @@
   t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
   (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', PIXEL);
+  window.svPixel = PIXEL;
 
   /* Google tag (same tag as wearsilvano.com) */
   var gs = document.createElement('script');
@@ -39,6 +40,25 @@
     if (qp.get('fbclid')) localStorage.setItem('sv_fbclid', JSON.stringify({ v: qp.get('fbclid'), t: Date.now() }));
   } catch (e) {}
 
+  /* Click IDs for the server-side event: _fbc cookie, or rebuilt from the stored fbclid */
+  window.svClickIds = function () {
+    var fbc = ck('_fbc'), fbclid = '';
+    try {
+      var st = JSON.parse(localStorage.getItem('sv_fbclid') || '{}');
+      if (st.v) { fbclid = st.v; if (!fbc) fbc = 'fb.1.' + st.t + '.' + st.v; }
+    } catch (err) {}
+    return { fbp: ck('_fbp'), fbc: fbc, fbclid: fbclid };
+  };
+
+  /* Post to n8n as a plain form, so the browser sends it without a CORS preflight */
+  window.svPost = function (data) {
+    try {
+      var p = new URLSearchParams();
+      Object.keys(data).forEach(function (k) { if (data[k] !== undefined && data[k] !== null) p.append(k, data[k]); });
+      fetch(N8N, { method: 'POST', mode: 'no-cors', keepalive: true, body: p }).catch(function () {});
+    } catch (err) {}
+  };
+
   track('PageView');
   track('ViewContent', { content_name: 'Landing ' + story, content_category: story });
 
@@ -60,7 +80,8 @@
   }, true);
 
   /* Completed booking: Acuity's conversion code posts { src: 'silvano-acuity', id, email, price, apptType }.
-     event_id acuity-<id> matches the email route in n8n, so Meta counts the booking once. */
+     event_id acuity-<id> matches the email route in n8n, so Meta counts the booking once.
+     Goes to Silvano_Lead_Intake (sv-lead), which marks the lead Booked and forwards to CAPI. */
   var seen = {};
   window.addEventListener('message', function (e) {
     if (!ACUITY.test(e.origin)) return;
@@ -73,30 +94,20 @@
     var email = String(d.email || '').toLowerCase().trim();
     var value = parseFloat(String(d.price || '').replace(/[^0-9.]/g, '')) || 0;
     var name = d.apptType || 'Consult';
-    var fbp = ck('_fbp');
-    var fbc = ck('_fbc');
-    if (!fbc) {
-      try {
-        var st = JSON.parse(localStorage.getItem('sv_fbclid') || '{}');
-        if (st.v) fbc = 'fb.1.' + st.t + '.' + st.v;
-      } catch (err) {}
-    }
+    var ids = window.svClickIds();
+    var lead = {};
+    try { lead = JSON.parse(localStorage.getItem('sv_lead') || '{}'); } catch (err) {}
+    if (!email && lead.em) email = lead.em;
 
     if (email) fbq('init', PIXEL, { em: email });
     fbq('track', 'Schedule', { content_name: name, content_category: story, value: value, currency: 'CAD' }, { eventID: eventId });
-    gtag('event', 'generate_lead', { method: 'acuity', page_type: story, appointment_type: name, value: value, currency: 'CAD' });
+    gtag('event', 'book_appointment', { method: 'acuity', page_type: story, appointment_type: name, value: value, currency: 'CAD' });
 
-    try {
-      fetch(N8N, {
-        method: 'POST',
-        keepalive: true,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          event_name: 'Schedule', event_id: eventId, email: email,
-          content_name: name, value: value, currency: 'CAD',
-          fbp: fbp, fbc: fbc, event_source_url: location.href
-        })
-      }).catch(function () {});
-    } catch (err) {}
+    window.svPost({
+      event_name: 'Schedule', event_id: eventId, lead_id: lead.id || '',
+      email: email, first_name: lead.fn || '', last_name: lead.ln || '', phone: lead.ph || '',
+      content_name: name, value: value, page_type: story, page_url: location.href,
+      fbp: ids.fbp, fbc: ids.fbc, fbclid: ids.fbclid
+    });
   }, false);
 })();

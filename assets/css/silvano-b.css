@@ -132,3 +132,14 @@
 .q-back::before { content: "\2190\00a0"; }
 @media (min-width: 768px) { .qualify { padding: var(--space-6) var(--space-5); } .q-options { grid-template-columns: 1fr 1fr; } .q-title { font-size: 30px; } }
 .book-b .qualify { margin-left: auto; margin-right: auto; }
+.q-lead { margin: 0 0 var(--space-4); font-size: 15px; line-height: 1.55; color: var(--cream); }
+.q-fields { display: grid; gap: var(--space-3); margin-bottom: var(--space-4); }
+.q-field { display: grid; gap: 6px; }
+.q-field span { font-size: 12px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cream); }
+.q-field input { width: 100%; min-height: 50px; padding: 12px 14px; font-family: var(--font-sans); font-size: 16px; color: var(--white); background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(235, 221, 178, 0.35); border-radius: 0; transition: border-color 200ms; }
+.q-field input:focus { outline: none; border-color: var(--gold); }
+.q-field input[aria-invalid="true"] { border-color: #d98c7a; }
+.q-err { min-height: 1.2em; margin: 0 0 var(--space-3); font-size: 14px; color: #e8b4a6; }
+.q-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.q-privacy { margin: var(--space-3) 0 0; font-size: 13px; line-height: 1.5; color: rgba(235, 221, 178, 0.75); }
+@media (min-width: 768px) { .q-fields { grid-template-columns: 1fr 1fr; } }
