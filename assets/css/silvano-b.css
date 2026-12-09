@@ -106,7 +106,8 @@
 .faq-item summary:focus-visible { outline: 1px solid var(--cream); outline-offset: 4px; }
 .faq-item .body { margin: 0; padding: 0 0 var(--space-4); max-width: 680px; }
 @media (min-width: 1024px) { .faq-item summary { font-size: 26px; } }
-#book .body a { color: var(--gold); }
+.book-section .body a { color: var(--gold); }
+#book { scroll-margin-top: var(--space-5); }
 
 /* Pre-booking questions */
 .qualify { margin-top: var(--space-5); max-width: 640px; border: 1px solid var(--gold); padding: var(--space-5) var(--space-4); background: rgba(0, 0, 0, 0.25); }

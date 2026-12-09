@@ -32,7 +32,7 @@
   // Sticky "Book Your Consult" after the hero, hidden once the booking section is on screen.
   var sticky = document.querySelector('.sticky-book');
   var hero = document.querySelector('.hero');
-  var book = document.getElementById('book');
+  var book = document.querySelector('.book-section');
   if (sticky && hero && 'IntersectionObserver' in window) {
     var heroOut = false, bookIn = false;
     var update = function () { sticky.classList.toggle('is-visible', heroOut && !bookIn); };
