@@ -63,6 +63,7 @@
       field('email', 'Email', 'email', 'email', d.email) +
       '</div>' +
       (preset ? '' : '<p class="q-label" id="' + uid + '-occ">Occasion</p>' + chips(OCCASION, true)) +
+      '<label class="q-check q-consent"><input type="checkbox" name="consent" value="yes"' + (d.consent ? ' checked' : '') + '> <span>I agree to be contacted by Silvano by phone, text or email about my consultation.</span></label>' +
       '<label class="q-hp" aria-hidden="true">Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>' +
       '<p class="q-err" role="alert"></p>' +
       '<button type="submit" class="sv-btn q-go">Book Your Consult</button>' +
@@ -97,6 +98,9 @@
     });
     var form = box.querySelector('.q-form');
     if (form) {
+      form.addEventListener('change', function (e) {
+        if (e.target.name === 'consent' && e.target.checked) form.querySelector('.q-err').textContent = '';
+      });
       form.addEventListener('input', function (e) {
         if (e.target.getAttribute('aria-invalid')) { e.target.removeAttribute('aria-invalid'); form.querySelector('.q-err').textContent = ''; }
       });
@@ -129,7 +133,8 @@
       first_name: cut > 0 ? full.slice(0, cut) : full,
       last_name: cut > 0 ? full.slice(cut + 1) : '',
       phone: val(form, 'phone'),
-      email: val(form, 'email').toLowerCase()
+      email: val(form, 'email').toLowerCase(),
+      consent: !!(form.querySelector('[name="consent"]') || {}).checked
     };
   }
 
@@ -140,9 +145,10 @@
     if (!d.first_name) bad = ['full_name', 'Please add your name.'];
     else if (d.phone.replace(/[^0-9]/g, '').length < 10) bad = ['phone', 'Please add a mobile number we can reach you on.'];
     else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) bad = ['email', 'Please check your email address.'];
+    else if (!d.consent) bad = ['consent', 'Please tick the box so we can contact you about your consultation.'];
     if (bad) {
       var el = form.querySelector('[name="' + bad[0] + '"]');
-      el.setAttribute('aria-invalid', 'true');
+      if (el.type !== 'checkbox') el.setAttribute('aria-invalid', 'true');
       el.focus();
       err.textContent = bad[1];
       return;
@@ -180,7 +186,7 @@
       utm_source: qp.get('utm_source') || '', utm_medium: qp.get('utm_medium') || '', utm_campaign: qp.get('utm_campaign') || '',
       utm_content: qp.get('utm_content') || '', utm_term: qp.get('utm_term') || '',
       fbclid: ids.fbclid || '', fbc: ids.fbc || '', fbp: ids.fbp || '',
-      website: ''
+      consent: 'yes', website: ''
     });
 
     state.stage = 'thanks';

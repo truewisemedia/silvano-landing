@@ -176,3 +176,4 @@
   .lead-form { grid-area: form; }
   .lead-more { grid-area: more; }
 }
+.q-consent { margin-bottom: var(--space-3); font-size: 14px; color: var(--cream); }
