@@ -2,6 +2,13 @@
 [build]
   publish = "."
 
+# The default Netlify address forwards to the real domain, so ad tracking and cookies stay on one host.
+[[redirects]]
+  from = "https://wearsilvano.netlify.app/*"
+  to = "https://booking.wearsilvano.com/:splat"
+  status = 301
+  force = true
+
 # The root sends visitors to the main site; ads point at /wedding/ and /business/.
 [[redirects]]
   from = "/"

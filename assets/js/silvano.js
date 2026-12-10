@@ -32,12 +32,17 @@
   // Sticky "Book Your Consult" after the hero, hidden once the booking section is on screen.
   var sticky = document.querySelector('.sticky-book');
   var hero = document.querySelector('.hero');
-  var book = document.querySelector('.book-section');
+  var books = document.querySelectorAll('.book-section');
   if (sticky && hero && 'IntersectionObserver' in window) {
-    var heroOut = false, bookIn = false;
-    var update = function () { sticky.classList.toggle('is-visible', heroOut && !bookIn); };
+    var heroOut = false, booksIn = 0;
+    var update = function () { sticky.classList.toggle('is-visible', heroOut && booksIn === 0); };
     new IntersectionObserver(function (e) { heroOut = !e[0].isIntersecting; update(); }, { threshold: 0.05 }).observe(hero);
-    if (book) new IntersectionObserver(function (e) { bookIn = e[0].isIntersecting; update(); }, { threshold: 0.05 }).observe(book);
+    var bio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target._in = e.isIntersecting; });
+      booksIn = [].filter.call(books, function (b) { return b._in; }).length;
+      update();
+    }, { threshold: 0.05 });
+    books.forEach(function (b) { bio.observe(b); });
   }
 
   // Booking clicks are tracked in sv-track.js.

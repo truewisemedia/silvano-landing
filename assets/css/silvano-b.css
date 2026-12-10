@@ -144,3 +144,35 @@
 .q-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .q-privacy { margin: var(--space-3) 0 0; font-size: 13px; line-height: 1.5; color: rgba(235, 221, 178, 0.75); }
 @media (min-width: 768px) { .q-fields { grid-template-columns: 1fr 1fr; } }
+
+/* Consult form under the hero (Dec 10): short form first, questions after */
+.lead-band { background: var(--espresso); padding: var(--space-6) 0; }
+.lead-grid { display: grid; gap: var(--space-5); }
+.lead-copy { display: flex; flex-direction: column; gap: var(--space-3); }
+.lead-more { display: flex; flex-direction: column; gap: var(--space-3); }
+.lead-points { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); color: var(--cream); font-size: 15px; }
+.lead-points li::before { content: ""; display: inline-block; width: 18px; height: 1px; margin-right: 12px; vertical-align: middle; background: var(--gold); }
+.lead-call { margin: 0; font-size: 15px; color: var(--cream); }
+.lead-call a { color: var(--gold); }
+.lead-band .qualify { margin-top: 0; max-width: none; }
+.q-fields.q-fields--stack { grid-template-columns: minmax(0, 1fr); }
+.q-label { margin: 0 0 var(--space-2); font-size: 12px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cream); }
+.q-options.q-options--row { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: var(--space-4); }
+.q-options.q-n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.q-options--row .q-opt { min-height: 48px; padding: var(--space-2) var(--space-3); text-align: center; }
+.q-form .q-go { width: 100%; }
+.q-thanks .q-title { margin: 0 0 var(--space-3); }
+.q-thanks .q-cal { width: 100%; }
+.q-prep { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid rgba(235, 221, 178, 0.25); }
+.q-sub { margin: var(--space-3) 0 var(--space-2); font-size: 15px; color: var(--cream); }
+.q-prep .q-options--row { margin-bottom: 0; }
+.q-saved { min-height: 1.2em; margin: var(--space-3) 0 0; font-size: 14px; color: var(--gold); }
+.qualify.is-calendar { padding: 0; border: 0; background: none; }
+.qualify.is-calendar .acuity { margin-top: 0; background: var(--white); }
+@media (min-width: 1024px) {
+  .lead-band { padding: var(--space-7) 0; }
+  .lead-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-areas: "head form" "more form"; grid-template-rows: auto 1fr; align-items: start; column-gap: var(--space-6); row-gap: var(--space-4); }
+  .lead-head { grid-area: head; padding-top: var(--space-5); }
+  .lead-form { grid-area: form; }
+  .lead-more { grid-area: more; }
+}
